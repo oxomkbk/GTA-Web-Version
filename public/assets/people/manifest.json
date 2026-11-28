@@ -1,0 +1,109 @@
+{
+ "avatars": {
+  "Business_Female_01": {
+   "fbx": "Business_Female_01.fbx",
+   "bodyN": "Business_Female_01_bodyN.webp",
+   "head": "Business_Female_01_head.webp",
+   "opacity": "Business_Female_01_opacity.webp",
+   "headN": "Business_Female_01_headN.webp",
+   "body": "Business_Female_01_body.webp"
+  },
+  "Business_Male_02": {
+   "fbx": "Business_Male_02.fbx",
+   "opacity": "Business_Male_02_opacity.webp",
+   "headN": "Business_Male_02_headN.webp",
+   "body": "Business_Male_02_body.webp",
+   "bodyN": "Business_Male_02_bodyN.webp",
+   "head": "Business_Male_02_head.webp"
+  },
+  "Chef_Female_01": {
+   "fbx": "Chef_Female_01.fbx",
+   "bodyN": "Chef_Female_01_bodyN.webp",
+   "body": "Chef_Female_01_body.webp",
+   "head": "Chef_Female_01_head.webp",
+   "headN": "Chef_Female_01_headN.webp"
+  },
+  "Delivery_Male_01": {
+   "fbx": "Delivery_Male_01.fbx",
+   "bodyN": "Delivery_Male_01_bodyN.webp",
+   "body": "Delivery_Male_01_body.webp",
+   "headN": "Delivery_Male_01_headN.webp",
+   "head": "Delivery_Male_01_head.webp"
+  },
+  "Female_Adult_03": {
+   "fbx": "Female_Adult_03.fbx",
+   "head": "Female_Adult_03_head.webp",
+   "bodyN": "Female_Adult_03_bodyN.webp",
+   "body": "Female_Adult_03_body.webp",
+   "headN": "Female_Adult_03_headN.webp",
+   "opacity": "Female_Adult_03_opacity.webp"
+  },
+  "Female_Adult_08": {
+   "fbx": "Female_Adult_08.fbx",
+   "head": "Female_Adult_08_head.webp",
+   "headN": "Female_Adult_08_headN.webp",
+   "opacity": "Female_Adult_08_opacity.webp",
+   "body": "Female_Adult_08_body.webp",
+   "bodyN": "Female_Adult_08_bodyN.webp"
+  },
+  "Female_Adult_12": {
+   "fbx": "Female_Adult_12.fbx",
+   "head": "Female_Adult_12_head.webp",
+   "opacity": "Female_Adult_12_opacity.webp",
+   "bodyN": "Female_Adult_12_bodyN.webp",
+   "headN": "Female_Adult_12_headN.webp",
+   "body": "Female_Adult_12_body.webp"
+  },
+  "Male_Adult_05": {
+   "fbx": "Male_Adult_05.fbx",
+   "opacity": "Male_Adult_05_opacity.webp",
+   "headN": "Male_Adult_05_headN.webp",
+   "body": "Male_Adult_05_body.webp",
+   "head": "Male_Adult_05_head.webp",
+   "bodyN": "Male_Adult_05_bodyN.webp"
+  },
+  "Male_Adult_09": {
+   "fbx": "Male_Adult_09.fbx",
+   "headN": "Male_Adult_09_headN.webp",
+   "body": "Male_Adult_09_body.webp",
+   "opacity": "Male_Adult_09_opacity.webp",
+   "head": "Male_Adult_09_head.webp",
+   "bodyN": "Male_Adult_09_bodyN.webp"
+  },
+  "Police_Male_01": {
+   "fbx": "Police_Male_01.fbx",
+   "body": "Police_Male_01_body.webp",
+   "bodyN": "Police_Male_01_bodyN.webp",
+   "headN": "Police_Male_01_headN.webp",
+   "head": "Police_Male_01_head.webp"
+  },
+  "Security_Male_01": {
+   "fbx": "Security_Male_01.fbx",
+   "bodyN": "Security_Male_01_bodyN.webp",
+   "body": "Security_Male_01_body.webp",
+   "headN": "Security_Male_01_headN.webp",
+   "head": "Security_Male_01_head.webp"
+  },
+  "Sports_Female_01": {
+   "fbx": "Sports_Female_01.fbx",
+   "bodyN": "Sports_Female_01_bodyN.webp",
+   "body": "Sports_Female_01_body.webp",
+   "headN": "Sports_Female_01_headN.webp",
+   "head": "Sports_Female_01_head.webp"
+  }
+ },
+ "anims": {
+  "f_gestic_talk_neutral_01": "anim_f_gestic_talk_neutral_01.fbx",
+  "f_idle_breathe_01": "anim_f_idle_breathe_01.fbx",
+  "f_idle_look_around_01": "anim_f_idle_look_around_01.fbx",
+  "f_run_neutral": "anim_f_run_neutral.fbx",
+  "f_walk_cool_01": "anim_f_walk_cool_01.fbx",
+  "f_walk_neutral_01": "anim_f_walk_neutral_01.fbx",
+  "m_gestic_talk_neutral_01": "anim_m_gestic_talk_neutral_01.fbx",
+  "m_idle_breathe_01": "anim_m_idle_breathe_01.fbx",
+  "m_idle_look_around_01": "anim_m_idle_look_around_01.fbx",
+  "m_run_neutral": "anim_m_run_neutral.fbx",
+  "m_walk_cool_01": "anim_m_walk_cool_01.fbx",
+  "m_walk_neutral_01": "anim_m_walk_neutral_01.fbx"
+ }
+}

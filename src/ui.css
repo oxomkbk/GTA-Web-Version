@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Solana Bay — interface design system (v2)
+   One visual language for every screen, matching the world's colour script:
+   frosted deep-navy glass, fine champagne hairlines, champagne gold as the
+   primary accent with coral and aqua used sparingly; a serif for display
+   text, small tracked capitals for labels, tabular numerals. Every piece of
+   information sits on a readable surface instead of floating over the game.
+   Loaded after style.css: it restyles the same elements and class names, so
+   the game's UI logic is untouched.
+   ========================================================================== */
+:root {
+  --ink: #f4ede2;
+  --muted: rgba(244, 237, 226, .68);
+  --faint: rgba(244, 237, 226, .38);
+  --gold: #e8c88f;
+  --gold-hi: #f6dfb4;
+  --coral: #ff8a72;
+  --aqua: #5ad8e0;
+  --rose: #ff9a8a;
+  --sky: #8fd8e8;
+  --line: rgba(232, 200, 143, .2);
+  --line-soft: rgba(232, 200, 143, .1);
+  --surface: linear-gradient(165deg, rgba(20, 26, 38, .78), rgba(9, 12, 20, .84));
+  --surface-solid: linear-gradient(165deg, rgba(20, 26, 38, .94), rgba(8, 11, 18, .96));
+  --glass: rgba(10, 14, 22, .58);
+  --shadow: 0 18px 50px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .05);
+  --r: 16px;
+}
+
+/* -------------------------------------------------- shared surfaces */
+ #prompt, #toast, #notify, .lang-switch {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .05);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+}
+.lang-switch button.on { background: rgba(232, 200, 143, .2); box-shadow: inset 0 0 0 1px rgba(232, 200, 143, .5); color: var(--ink); }
+
+/* -------------------------------------------------- title screen */
+
+/* -------------------------------------------------- HUD: location card */
+#hud-top { padding: max(20px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left)); }
+
+/* money: same family as the location card */
+
+/* objective & waypoint */
+
+/* minimap: a bezel with a north tick */
+
+/* prompts, dialogue, hints */
+#prompt { padding: 8px 18px 8px 8px; font-size: 14px; }
+#prompt kbd { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #1a140a; border-radius: 9px; box-shadow: 0 0 16px rgba(232, 200, 143, .45), inset 0 -2px 0 rgba(0, 0, 0, .18); }
+#dialogue { background: var(--surface-solid); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 20px; }
+#dialogue::before { content: ''; position: absolute; left: 30px; right: 30px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .6; }
+#dialogue .who { color: var(--gold); }
+#controls-hint {
+  right: 22px; bottom: 22px; max-width: min(560px, 60vw); text-align: right;
+  padding: 8px 14px; border-radius: 12px; font-size: 11px; line-height: 1.6; color: var(--muted);
+  background: rgba(10, 14, 22, .45); border: 1px solid var(--line-soft); text-shadow: none;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  animation: hintFade 1s 18s forwards;
+}
+@keyframes hintFade { to { opacity: .0; } }
+#subtitle .who, #notify b { color: var(--gold); }
+#notify { border-left: 0; box-shadow: var(--shadow), inset 2px 0 0 var(--coral); border-radius: 14px; }
+#toast { top: 104px; padding: 10px 20px; font-size: 13px; }
+#achv { background: var(--surface-solid); border: 1px solid rgba(232, 200, 143, .45); box-shadow: var(--shadow); }
+#banner .sub { color: var(--gold); }
+
+/* vitals, weapon, vehicle: on glass plates */
+#hud-vitals { bottom: calc(max(22px, env(safe-area-inset-bottom)) + 196px); width: 176px; padding: 8px 10px; border-radius: 12px; background: var(--glass); border: 1px solid var(--line-soft); }
+#hud-weapon, #hud-vehicle { text-shadow: none; }
+#hud-weapon.show, #hud-vehicle.show { padding: 10px 14px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line-soft); box-shadow: var(--shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+#speedo .speed strong { font-weight: 300; }
+#nitro-fill { background: linear-gradient(90deg, var(--aqua), var(--gold)); }
+
+/* -------------------------------------------------- pause */
+
+/* a panel opened from the pause menu replaces it instead of stacking on it */
+
+/* -------------------------------------------------- control centre, hub, modals, panels */
+.cc-shell, .hub-shell, .m-shell, .panel-inner {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 50px 140px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.cc-shell::before, .hub-shell::before, .m-shell::before { content: ''; position: absolute; left: 40px; right: 40px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .55; pointer-events: none; }
+.cc-shell, .m-shell { position: relative; }
+#control-center, #hub, #modal, .panel { background: radial-gradient(120% 90% at 50% 40%, rgba(6, 8, 14, .35), rgba(4, 6, 10, .78)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.cc-rail { background: rgba(255, 255, 255, .02); border-right: 1px solid var(--line-soft); }
+.cc-rail button.on { background: linear-gradient(90deg, rgba(232, 200, 143, .18), rgba(232, 200, 143, .02)); }
+.cc-rail button.on::before { background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+.cc-eyebrow, .m-eyebrow { color: var(--gold); }
+.cc-head, .hub-tabs { border-bottom: 1px solid var(--line-soft); }
+.hub-tabs > button.on, .cc-seg button.on { background: rgba(232, 200, 143, .18); box-shadow: inset 0 0 0 1px rgba(232, 200, 143, .45); color: var(--ink); }
+.cc-switch.on { background: rgba(232, 200, 143, .3); border-color: rgba(232, 200, 143, .55); }
+.cc-switch.on i { background: var(--gold); box-shadow: 0 0 10px rgba(232, 200, 143, .7); }
+.cc-range input { background: linear-gradient(90deg, var(--gold) var(--p, 50%), rgba(255, 255, 255, .1) var(--p, 50%)); }
+.cc-cards button.on { border-color: rgba(232, 200, 143, .6); background: linear-gradient(160deg, rgba(232, 200, 143, .16), rgba(255, 138, 114, .05)); }
+.cc-cards i { color: var(--gold); background: rgba(232, 200, 143, .08); border-color: rgba(232, 200, 143, .22); }
+.m-actions .primary { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); border-color: var(--gold); color: #1a140a; }
+.g-stat b { background: linear-gradient(90deg, var(--aqua), var(--gold)); }
+.map-wrap canvas { background: #0a1018; border-color: var(--line-soft); }
+
+/* -------------------------------------------------- Chinese typography */
+
+/* camera / sky chips sit under the location card, clear of the waypoint */
+
+ body.lang-zh .panel h2 { font-style: normal; letter-spacing: .04em; }
+
+/* ==========================================================================
+   Icon set: single-colour line icons drawn as CSS masks, so they take the
+   colour of their context (gold labels, muted meta, ink values)
+   ========================================================================== */
+.i-pin, .i-clock, .i-wx, .i-eye, .i-lantern, .i-coin, .i-map, .i-car, .i-trophy, .i-play, .i-new, .i-film, .i-city, .i-book, .i-gear { --i: none; }
+ #clock::before, #weather-label::before {
+  content: ''; display: inline-block; width: 1.15em; height: 1.15em; margin-right: .45em; vertical-align: -.2em;
+  background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat;
+}
+
+#clock::before { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7.5V12l3 2'/%3E%3C/svg%3E"); }
+#weather-label::before { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 18z'/%3E%3Cpath d='M8 4.5l.8 1.6M3.5 9l1.6.8M14 3.5l-.6 1.7'/%3E%3C/svg%3E"); }
+
+/* progress chips: an eye for viewpoints, a lantern for lanterns */
+
+/* main-menu icons */
+
+#btn-continue { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M8 5.5v13l10.5-6.5z'/%3E%3C/svg%3E"); }
+#btn-new { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 3l2.2 5.4 5.8.5-4.4 3.8 1.3 5.7L12 15.4 7.1 18.4l1.3-5.7L4 8.9l5.8-.5z'/%3E%3C/svg%3E"); }
+#btn-t-map { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 6l6-2.5 6 2.5 6-2.5v15L15 21l-6-2.5L3 21z'/%3E%3Cpath d='M9 3.5v15M15 6v15'/%3E%3C/svg%3E"); }
+#btn-t-garage { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 16V12l2-5h12l2 5v4z'/%3E%3Cpath d='M4 12h16'/%3E%3Ccircle cx='7.5' cy='16.5' r='1.8'/%3E%3Ccircle cx='16.5' cy='16.5' r='1.8'/%3E%3C/svg%3E"); }
+#btn-t-records { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h10v5a5 5 0 0 1-10 0z'/%3E%3Cpath d='M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8.5 20h7'/%3E%3C/svg%3E"); }
+#btn-cruise { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='13' height='12' rx='2'/%3E%3Cpath d='M16 10l5-3v10l-5-3z'/%3E%3C/svg%3E"); }
+#btn-neon { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 21V10h4v11M10 21V4h5v17M17 21v-8h3v8M2 21h20'/%3E%3C/svg%3E"); }
+#btn-journal { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z'/%3E%3Cpath d='M4 19V5M9 8h6'/%3E%3C/svg%3E"); }
+#btn-settings { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h3M11 17h9'/%3E%3Ccircle cx='16' cy='7' r='2'/%3E%3Ccircle cx='9' cy='17' r='2'/%3E%3C/svg%3E"); }
+
+/* the menu is longer now: tighter rows */
+
+/* ==========================================================================
+   HUD entrance: panels settle into place when play begins
+   ========================================================================== */
+@keyframes hudDown { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes hudUp { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+@keyframes hudFade { from { opacity: 0; } }
+
+/* short screens: the nine-item menu keeps clear of the credit line */
+
+/* scrollbars in every panel follow the theme (no bright system tracks) */
+.hub-body, .cc-body, .g-list, .m-shell, .panel-inner { scrollbar-width: thin; scrollbar-color: rgba(232, 200, 143, .28) transparent; }
+.hub-body::-webkit-scrollbar, .cc-body::-webkit-scrollbar, .g-list::-webkit-scrollbar, .m-shell::-webkit-scrollbar, .panel-inner::-webkit-scrollbar { width: 6px; height: 6px; background: transparent; }
+.hub-body::-webkit-scrollbar-thumb, .cc-body::-webkit-scrollbar-thumb, .g-list::-webkit-scrollbar-thumb, .m-shell::-webkit-scrollbar-thumb, .panel-inner::-webkit-scrollbar-thumb { background: rgba(232, 200, 143, .28); border-radius: 6px; }
+.g-list li.on { border-color: rgba(232, 200, 143, .6); }
+/* the hub and modals hide the HUD underneath instead of competing with it */
+body:has(#hub:not([hidden])) .hud, body:has(#hub:not([hidden])) #game-hud, body:has(#modal:not([hidden])) #game-hud { opacity: 0 !important; }
+body:has(#hub:not([hidden])) #toast, body:has(#modal:not([hidden])) #toast, body.cc-open #toast { opacity: 0 !important; }
+
+/* ---- destination browser: cards backed by a real render of the place ---- */
+.cc-cards.thumbs { gap: 12px; }
+.cc-cards.thumbs button.thumb { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; text-align: left; gap: 4px; min-height: 0; aspect-ratio: 16 / 9; padding: 14px 16px; overflow: hidden; border-radius: 14px; border: 1px solid rgba(255, 236, 205, .12); background: #0b1220; isolation: isolate; }
+.cc-cards.thumbs.c3 button.thumb { aspect-ratio: 4 / 3; padding: 10px 12px; }
+.cc-cards.thumbs .ph { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; transform: scale(1.02); transition: transform .6s var(--ease), filter .4s; filter: saturate(1.02) brightness(.92); }
+.cc-cards.thumbs .sh { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6, 10, 20, 0) 30%, rgba(6, 10, 20, .55) 62%, rgba(6, 10, 20, .9) 100%); }
+.cc-cards.thumbs button.thumb:hover .ph { transform: scale(1.07); filter: saturate(1.1) brightness(1); }
+.cc-cards.thumbs button.thumb.on { border-color: rgba(232, 200, 143, .85); box-shadow: 0 12px 34px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(232, 200, 143, .5); }
+.cc-cards.thumbs button.thumb.on::after { content: ''; position: absolute; top: 10px; right: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(232, 200, 143, .25); }
+.cc-cards.thumbs em { font-style: normal; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(232, 200, 143, .92); }
+.cc-cards.thumbs b { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+.cc-cards.thumbs.c3 b { font-size: 13.5px; }
+.cc-cards.thumbs b i { width: auto; height: auto; border: 0; background: none; font-size: 14px; grid-row: auto; color: var(--gold); }
+.cc-cards.thumbs small { color: rgba(236, 240, 248, .78); font-size: 12px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cc-cards.thumbs.c3 small { -webkit-line-clamp: 1; font-size: 11px; }
+
+/* ---- Control Center layout: the shell is a fixed-height grid; its tracks
+   must be allowed to shrink below their content (min-height: 0) or the
+   main column grows to fit everything, the scroll container never becomes
+   shorter than its content, and the bottom of every long tab is clipped */
+.cc-shell { grid-template-rows: minmax(0, 1fr); }
+.cc-rail { min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.cc-rail::-webkit-scrollbar { display: none; }
+.cc-main { min-height: 0; }
+.cc-body { min-height: 0; overscroll-behavior: contain; scroll-behavior: smooth; scroll-padding-top: 16px; }
+.cc-body:focus { outline: none; }
+@media (max-width: 760px) { .cc-shell { grid-template-rows: auto minmax(0, 1fr); } .cc-rail { overflow-y: hidden; } }
+
+/* ---- cinematic cruise control bar ------------------------------------- */
+#cruise-hud { bottom: 26px; gap: 10px; width: min(860px, calc(100vw - 32px)); text-transform: none; letter-spacing: 0; color: var(--ink, #f2ecdf); }
+#cruise-hud .cr-head { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font: 500 12px/1.2 var(--sans, system-ui); letter-spacing: .12em; text-transform: uppercase; color: rgba(240, 228, 205, .82); text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
+body.lang-zh #cruise-hud .cr-head { letter-spacing: .06em; }
+#cruise-hud #cr-time { color: rgba(240, 228, 205, .6); font-variant-numeric: tabular-nums; }
+#cruise-hud #cruise-bar { width: 100%; height: 2px; }
+#cruise-hud .cr-ctrl { pointer-events: none; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 16px; background: linear-gradient(160deg, rgba(18, 24, 40, .72), rgba(8, 12, 22, .78)); border: 1px solid rgba(232, 200, 143, .18); box-shadow: 0 18px 50px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .06); backdrop-filter: blur(16px) saturate(1.2); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+body.cruise.cruise-quiet #cruise-hud .cr-ctrl { opacity: 0; transform: translateY(8px); pointer-events: none; }
+body.cruise.cruise-quiet #cruise-hud .cr-head { opacity: .55; }
+#cruise-hud .cr-group { display: flex; gap: 4px; }
+#cruise-hud button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; min-width: 34px; padding: 0 9px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: rgba(240, 236, 226, .86); font: 500 12.5px/1 var(--sans, system-ui); cursor: pointer; transition: background .18s, border-color .18s, color .18s; }
+#cruise-hud button:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+#cruise-hud button:focus-visible { outline: 2px solid rgba(232, 200, 143, .7); outline-offset: 1px; }
+#cruise-hud button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#cruise-hud #cr-pause .i-play { display: none; }
+#cruise-hud #cr-pause.paused .i-play { display: block; fill: currentColor; stroke: none; }
+#cruise-hud #cr-pause.paused .i-pause { display: none; }
+#cruise-hud #cr-pause.paused { color: var(--gold, #e8c88f); background: rgba(232, 200, 143, .12); }
+#cruise-hud .cr-speed { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 12px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .06); }
+#cruise-hud .cr-speed > span { padding: 0 8px 0 6px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(232, 200, 143, .8); }
+#cruise-hud .cr-speed button { height: 28px; min-width: 42px; padding: 0 7px; font-variant-numeric: tabular-nums; color: rgba(240, 236, 226, .7); }
+#cruise-hud .cr-speed button.on { color: #1a1408; background: linear-gradient(180deg, #f1d7a4, #d9b479); box-shadow: 0 2px 10px rgba(232, 200, 143, .35); }
+#cruise-hud .cr-txt kbd { margin: 0; padding: 1px 5px; min-width: 0; font-size: 10.5px; border-color: rgba(240, 228, 205, .3); color: rgba(240, 228, 205, .75); }
+@media (max-width: 760px) {
+  #cruise-hud .cr-ctrl { flex-wrap: wrap; justify-content: center; }
+  #cruise-hud .cr-speed > span { display: none; }
+  #cruise-hud .cr-speed button { min-width: 36px; }
+  #cruise-hud .cr-txt span { display: none; }
+}
+
+/* the bar only takes clicks while the cruise is actually running */
+body.cruise:not(.cruise-quiet) #cruise-hud .cr-ctrl { pointer-events: auto; }

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06080b">
+<meta name="description" content="Solana Bay: Lantern Night — a cinematic third-person evening in a living coastal city. Golden hour to midnight, dynamic weather, scenic viewpoints, memory lanterns and a fireworks festival over the bay.">
+<title>Solana Bay · Lantern Night / 索拉纳湾 · 灯笼之夜</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306080b'/%3E%3Cpath d='M32 12c8 6 10 12 10 18a10 10 0 0 1-20 0c0-6 2-12 10-18z' fill='%23ffb35c'/%3E%3Cpath d='M26 46h12M28 51h8' stroke='%23ffb35c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/style.css">
+<link rel="stylesheet" href="./src/ui.css">
+<link rel="stylesheet" href="./src/menu-hud.css">
+</head>
+<body class="loading title">
+<div id="viewport"></div>
+<div class="letterbox top" aria-hidden="true"></div>
+<div class="letterbox bottom" aria-hidden="true"></div>
+
+<!-- ======================= in-game HUD ======================= -->
+<header id="hud-top" class="hud">
+  <div id="location">
+    <span id="loc-district"></span>
+    <strong id="loc-street"></strong>
+    <span id="loc-meta"><span id="clock"></span><span class="dot"></span><span id="weather-label"></span></span>
+    <div id="mode-chips"><span id="chip-cam"></span><span id="chip-sky"></span></div>
+  </div>
+  <div id="progress-chips">
+    <span class="chip"><i class="ic-view"></i><b id="chip-views">0</b>/<span id="chip-views-total">9</span></span>
+    <span class="chip"><i class="ic-lantern"></i><b id="chip-lanterns">0</b>/24</span>
+  </div>
+</header>
+
+<div id="minimap-wrap" class="hud"><canvas id="minimap" width="220" height="220" data-i18n-attr="aria-label:hub.map"></canvas></div>
+
+<div id="game-hud" class="hud">
+  <div id="compass" aria-hidden="true"><canvas id="compass-c" width="520" height="56"></canvas></div>
+  <div id="objective"></div>
+  <div id="waypoint"><svg viewBox="0 0 40 40"><path d="M20 4 L30 30 L20 24 L10 30 Z"/></svg><span id="wp-dist"></span></div>
+  <div id="timer"></div>
+  <div id="speedo">
+    <div class="speed"><strong id="spd">0</strong><span data-i18n="hud.kmh">km/h</span></div>
+    <div class="nitro"><div id="nitro-fill"></div></div>
+    <div class="nitro-label" data-i18n="hud.nitroHint"></div>
+  </div>
+  <div id="drift"></div>
+  <div id="prompt"><kbd></kbd><span></span></div>
+  <div id="dialogue"><span class="who"></span><p class="line"></p><span class="next">E ▸</span></div>
+  <div id="subtitle"><span class="who"></span><span class="line"></span></div>
+  <div id="banner"><span class="sub"></span><strong class="main"></strong></div>
+  <div id="photo-hud"><span data-i18n="hud.photoHud"></span><em data-i18n="hud.photoHint"></em></div>
+  <div id="controls-hint" data-i18n="hud.hint"></div>
+</div>
+<div id="impact-flash"></div>
+<div id="shutter-flash"></div>
+<div id="stats" class="hud"></div>
+<div id="cruise-hud">
+    <div class="cr-head"><span id="cr-ch"></span><span id="cr-time"></span></div>
+    <div id="cruise-bar"><i></i></div>
+    <div class="cr-ctrl">
+      <div class="cr-group">
+        <button type="button" data-cr="prev" data-i18n-attr="title:cruiseHud.prev;aria-label:cruiseHud.prev"><svg viewBox="0 0 24 24"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button>
+        <button type="button" data-cr="pause" id="cr-pause"><svg class="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5l10 6.5-10 6.5z"/></svg></button>
+        <button type="button" data-cr="next" data-i18n-attr="title:cruiseHud.next;aria-label:cruiseHud.next"><svg viewBox="0 0 24 24"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"/></svg></button>
+        <button type="button" data-cr="restart" data-i18n-attr="title:cruiseHud.restart;aria-label:cruiseHud.restart"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"/></svg></button>
+      </div>
+      <div class="cr-speed" role="radiogroup"><span data-i18n="cruiseHud.speed"></span></div>
+      <div class="cr-group">
+        <button type="button" data-cr="explore" class="cr-txt"><kbd>E</kbd><span data-i18n="cruiseHud.explore"></span></button>
+        <button type="button" data-cr="exit" class="cr-txt"><kbd>Esc</kbd><span id="cruise-esc"></span></button>
+      </div>
+    </div>
+    <span id="cruise-obs" hidden></span>
+  </div>
+<div id="shot-title" class="hud"><span id="shot-sub"></span><strong id="shot-main"></strong></div>
+
+<div id="touch-pad" aria-label="Touch movement"><div id="joystick"><div id="joystick-knob"></div></div></div>
+
+<!-- ======================= title / loading ======================= -->
+<section id="title-screen" aria-labelledby="game-title">
+  <header class="ts-top">
+    <div class="ts-live"><i></i><span data-i18n="menu.live"></span><b id="ts-place"></b><span id="ts-time"></span></div>
+    <div class="title-lang"></div>
+  </header>
+  <div class="title-inner">
+    <p class="eyebrow" data-i18n="menu.eyebrow"></p>
+    <h1 id="game-title"><b data-i18n="menu.title">Solana Bay</b><span data-i18n="menu.subtitle">Lantern Night</span></h1>
+    <p class="tagline" data-i18n="menu.tagline"></p>
+    <div id="progress">
+      <div class="bar"><div id="bar-fill"></div></div>
+      <div class="meta"><span id="load-label" data-i18n="loading.starting"></span><span id="load-pct">0%</span></div>
+    </div>
+    <nav id="main-menu" class="mnav" hidden>
+      <div class="mm-hero">
+        <button id="btn-continue" class="mm-cta" type="button" hidden><i class="mi"></i><span class="mm-txt"><span data-i18n="menu.continue"></span><small id="continue-meta"></small></span></button>
+        <button id="btn-new" class="mm-cta" type="button"><i class="mi"></i><span class="mm-txt"><span data-i18n="menu.newGame"></span><small data-i18n="menu.newGameSub"></small></span></button>
+      </div>
+      <div class="mm-tiles">
+        <button id="btn-cruise" class="mm-tile photo" type="button"><span class="ph" style="background-image:url(./assets/previews/sky_golden.jpg)"></span><i class="mi"></i><span class="mm-txt"><span data-i18n="menu.cruise"></span><small data-i18n="menu.cruiseSub"></small></span></button>
+        <button id="btn-neon" class="mm-tile photo" type="button"><span class="ph" style="background-image:url(./assets/previews/dest_neon.jpg)"></span><i class="mi"></i><span class="mm-txt"><span data-i18n="menu.neon"></span><small data-i18n="menu.neonSub"></small></span></button>
+        <button id="btn-t-map" class="mm-tile" type="button"><i class="mi"></i><span class="mm-txt"><span data-i18n="menu.mapMissions"></span><small data-i18n="menu.mapMissionsSub"></small></span></button>
+        <button id="btn-t-garage" class="mm-tile" type="button"><i class="mi"></i><span class="mm-txt"><span data-i18n="menu.garage"></span><small data-i18n="menu.garageSub"></small></span></button>
+      </div>
+      <div class="mm-links">
+        <button id="btn-t-records" class="mm-link" type="button"><i class="mi"></i><span data-i18n="menu.records"></span></button>
+        <button id="btn-journal" class="mm-link" type="button"><i class="mi"></i><span data-i18n="menu.journal"></span></button>
+        <button id="btn-settings" class="mm-link" type="button"><i class="mi"></i><span data-i18n="menu.control"></span><kbd>Tab</kbd></button>
+      </div>
+    </nav>
+    <div id="load-error" hidden role="alert"><p data-i18n="menu.error"></p><button id="retry" class="mm-cta" type="button"><span class="mm-txt"><span data-i18n="menu.retry"></span></span></button></div>
+  </div>
+  <footer class="ts-foot">
+    <p class="credit" data-i18n="menu.credit"></p>
+    <p class="ts-keys"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd><span data-i18n="menu.hintNav"></span><kbd>Enter</kbd><span data-i18n="menu.hintSelect"></span></p>
+  </footer>
+</section>
+
+<!-- ======================= pause ======================= -->
+<section id="pause-screen" hidden>
+  <div class="pause-inner">
+    <div class="pause-head">
+      <p class="eyebrow" data-i18n="pause.eyebrow"></p>
+      <div class="pause-lang"></div>
+    </div>
+    <h2 id="pause-chapter">Golden Hour</h2>
+    <p id="pause-objective"></p>
+    <nav class="mnav">
+      <div class="mm-hero">
+        <button id="btn-resume" class="mm-cta" type="button"><i class="mi"></i><span class="mm-txt"><span data-i18n="pause.resume"></span><small><kbd>Esc</kbd></small></span></button>
+      </div>
+      <div class="mm-tiles two">
+        <button id="btn-map" class="mm-tile" type="button"><i class="mi"></i><span class="mm-txt"><span data-i18n="pause.map"></span><small data-i18n="pause.mapSub"></small></span></button>
+        <button id="btn-cinematic" class="mm-tile" type="button"><i class="mi"></i><span class="mm-txt"><span data-i18n="pause.cruise"></span><small data-i18n="pause.cruiseSub"></small></span></button>
+        <button id="btn-district" class="mm-tile" type="button"><i class="mi"></i><span class="mm-txt"><span id="district-label" data-i18n="pause.neon"></span><small data-i18n="pause.neonSub"></small></span></button>
+        <button id="btn-journal2" class="mm-tile" type="button"><i class="mi"></i><span class="mm-txt"><span data-i18n="pause.journal"></span><small data-i18n="pause.journalSub"></small></span></button>
+      </div>
+      <div class="mm-links">
+        <button id="btn-settings2" class="mm-link" type="button"><i class="mi"></i><span data-i18n="pause.control"></span><kbd>Tab</kbd></button>
+        <button id="btn-quit" class="mm-link quit" type="button"><i class="mi"></i><span data-i18n="pause.quit"></span></button>
+      </div>
+    </nav>
+  </div>
+  <aside id="pause-status" aria-live="off">
+    <p class="ps-eyebrow" data-i18n="pause.now"></p>
+    <strong id="ps-place"></strong>
+    <span id="ps-district"></span>
+    <dl>
+      <div><dt data-i18n="pause.time"></dt><dd id="ps-time"></dd></div>
+      <div><dt data-i18n="pause.weather"></dt><dd id="ps-weather"></dd></div>
+      <div><dt data-i18n="pause.views"></dt><dd id="ps-views"></dd></div>
+      <div><dt data-i18n="pause.lanterns"></dt><dd id="ps-lanterns"></dd></div>
+    </dl>
+  </aside>
+</section>
+
+<!-- ======================= control center ======================= -->
+<section id="control-center" hidden></section>
+<aside id="diag" hidden></aside>
+
+<!-- ======================= journal / album ======================= -->
+<section id="journal-screen" class="panel" hidden>
+  <div class="panel-inner wide">
+    <header><h2 data-i18n="journal.title"></h2><button class="close" data-close type="button" aria-label="Close">×</button></header>
+    <div class="journal">
+      <div><h3 data-i18n="journal.views"></h3><ul id="journal-views"></ul><h3 data-i18n="journal.lanterns"></h3><p id="journal-lanterns"></p></div>
+      <div><h3 data-i18n="journal.album"></h3><div id="album"></div></div>
+    </div>
+  </div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="flash-error" hidden role="alert">Graphics context lost — reloading… / 图形上下文丢失——正在重新加载……</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
